@@ -1,0 +1,44 @@
+default_agent: main
+agents:
+  main:
+    name: main
+    entrypoint: C:/Users/galahoti/OneDrive - Deloitte (O365D)/Desktop/aws-mcp-server/main.py
+    platform: linux/arm64
+    container_runtime: none
+    source_path: C:\Users\galahoti\OneDrive - Deloitte (O365D)\Desktop\aws-mcp-server
+    aws:
+      execution_role: arn:aws:iam::106700026186:role/AmazonBedrockAgentCoreSDKRuntime-us-east-1-0d6e4079e3
+      execution_role_auto_create: false
+      account: '106700026186'
+      region: us-east-1
+      ecr_repository: 106700026186.dkr.ecr.us-east-1.amazonaws.com/bedrock-agentcore-main
+      ecr_auto_create: false
+      network_configuration:
+        network_mode: PUBLIC
+        network_mode_config: null
+      protocol_configuration:
+        server_protocol: HTTP
+      observability:
+        enabled: true
+      lifecycle_configuration:
+        idle_runtime_session_timeout: null
+        max_lifetime: null
+    bedrock_agentcore:
+      agent_id: main-TMsZzF3nzt
+      agent_arn: arn:aws:bedrock-agentcore:us-east-1:106700026186:runtime/main-TMsZzF3nzt
+      agent_session_id: null
+    codebuild:
+      project_name: bedrock-agentcore-main-builder
+      execution_role: arn:aws:iam::106700026186:role/AmazonBedrockAgentCoreSDKCodeBuild-us-east-1-0d6e4079e3
+      source_bucket: bedrock-agentcore-codebuild-sources-106700026186-us-east-1
+    memory:
+      mode: STM_ONLY
+      memory_id: main_mem-mhHtuYE03C
+      memory_arn: arn:aws:bedrock-agentcore:us-east-1:106700026186:memory/main_mem-mhHtuYE03C
+      memory_name: main_mem
+      event_expiry_days: 30
+      first_invoke_memory_check_done: true
+      was_created_by_toolkit: false
+    authorizer_configuration: null
+    request_header_configuration: null
+    oauth_configuration: null
